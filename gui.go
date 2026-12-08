@@ -39,7 +39,7 @@ import (
 
 const (
 	VencordRepoUrl   = "https://github.com/Vendicated/Vencord"
-	InstallerRepoUrl = "https://github.com/Vencord/Installer"
+	InstallerRepoUrl = "https://github.com/TomW1605/VencordInstaller"
 )
 
 var (

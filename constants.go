@@ -13,7 +13,10 @@ import (
 const ReleaseUrl = "https://api.github.com/repos/TomW1605/Vencord/releases/latest"
 const ReleaseUrlFallback = "https://vencord.dev/releases/vencord"
 const InstallerReleaseUrl = "https://api.github.com/repos/TomW1605/VencordInstaller/releases/latest"
-const InstallerReleaseUrlFallback = "https://vencord.dev/releases/installer"
+
+// vencord.dev only mirrors upstream's installer release, whose tag never matches this fork's,
+// so don't fall back to it (a fallback equal to the primary URL disables the retry).
+const InstallerReleaseUrlFallback = InstallerReleaseUrl
 
 var UserAgent = "VencordInstaller/" + buildinfo.InstallerGitHash + " (https://github.com/TomW1605/VencordInstaller)"
 
