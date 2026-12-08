@@ -223,6 +223,7 @@ func main() {
 	initFonts()
 
 	InitGithubDownloader()
+	StartUpstreamCheck()
 	refreshDiscords()
 
 	go func() {
@@ -1404,6 +1405,8 @@ func renderInstaller() g.Widget {
 	}
 
 	return g.Layout{
+		renderUpstreamNotice(),
+
 		renderCalloutCard(
 			"OfficialDownloadNoticeCard",
 			ThemeAccentYellow,
