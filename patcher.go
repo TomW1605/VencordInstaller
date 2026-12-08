@@ -10,7 +10,6 @@ import (
 	"errors"
 	"os"
 	"os/exec"
-	"path/filepath"
 	path "path/filepath"
 	"strings"
 )
@@ -29,10 +28,8 @@ func init() {
 		BaseDir = path.Join(dir, "..", "VencordData")
 	} else {
 		Log.Debug("Using UserConfig")
-		configDir := os.Getenv("XDG_CONFIG_HOME")
-		if configDir == "" {
-			configDir = filepath.Join(os.Getenv("HOME"), ".config")
-		}
+		configDir, err := os.UserConfigDir()
+		Log.FatalIfErr(err)
 		BaseDir = path.Join(configDir, "Vencord")
 	}
 	FilesDir = path.Join(BaseDir, "dist")
@@ -54,6 +51,7 @@ type DiscordInstall struct {
 	isPatched     bool
 	isFlatpak     bool
 	isOpenAsar    *bool
+	relaunchInfo  *RunningDiscord
 }
 
 //region Patch
@@ -120,14 +118,7 @@ func (di *DiscordInstall) patch() error {
 	di.isPatched = true
 
 	if di.isFlatpak {
-		pathElements := strings.Split(di.path, "/")
-		var name string
-		for _, e := range pathElements {
-			if strings.HasPrefix(e, "com.discordapp") {
-				name = e
-				break
-			}
-		}
+		name := getFlatpakAppId(di.path)
 
 		Log.Debug("This is a flatpak. Trying to grant the Flatpak access to", FilesDir+"...")
 
